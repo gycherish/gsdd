@@ -10,7 +10,7 @@ This command writes documents only.
 
 - A part is a module of the architecture, or a feature whose implementation spans modules, called by the name the architecture or the requirements give it. Its directory under `docs/design/` takes its English name (`shared/documents.md`).
 - A part needs a design when it has what a design holds (`design/principles.md`): what other parts depend on, or what takes thought to get right. The other parts are built straight from the requirements and the architecture: list them in the summary as needing no design.
-- Design the parts that others use before the parts that use them, so that each builds on the interfaces its providers define. Subagents can design independent parts in parallel: give each the gsdd directory and the language (`SKILL.md`), the path of this guide, and its part. Each writes only its part's directory, and returns the choices of Investigate that its design rests on.
+- When a part is designed before the parts that use it, its interface is decided before anyone knows how it will be used: the user may not be able to tell whether it fits, and a misfit may show only when the parts that use it are built. With this in mind, choose the order of the parts for the project, and say why. Subagents can design independent parts in parallel: give each the gsdd directory and the language (`SKILL.md`), the path of this guide, and its part. Each writes only its part's directory, and returns the choices of Investigate that its design rests on.
 
 ## 2. Understand the Situation
 
