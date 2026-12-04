@@ -30,3 +30,4 @@ C++26.
 - **Comments**, in the Doxygen style: written with `///`, and with `///<` when they trail code, so that they belong to the code on their line. A comment says what the names and the types do not; a function whose signature explains itself has none.
 - **Naming**, in the style of the standard library: types, functions, variables, and concepts in snake_case. Private and protected member variables take the prefix `m_`; public member variables, the fields of aggregates and plain data structures, take no prefix or suffix. Template parameters are in PascalCase. File names are in snake_case, with the extensions `.cpp` and `.hpp`.
 - **Initialization**: every non-static data member, of any type, has a default member initializer in braces: `{}`, or its initial value inside the braces.
+- **Conditions**: a pointer in a condition is tested by itself: `if (ptr)`, `if (!ptr)`.
