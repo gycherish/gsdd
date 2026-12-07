@@ -13,6 +13,7 @@ This command writes documents only.
 - Read the material the user points to.
 - In an existing project, this command handles the requests that add features, change them, or plan a version. A request that keeps the features as they are belongs to the command whose documents it changes, `ui`, `arch`, or `design`, or to `impl`: say so, and follow that command's guide.
 - When the request does not say enough about the product to know what to research, first ask what the product is for and who uses it. Ask at most four questions at a time, the most important first.
+- In a new project, ask also, before the research, where the documents go: in `docs/`, committed with the project, or private, kept to the user (`shared/documents.md`). Ask it with the questions above when there are some. When the request says where, or `.claude/docs/` exists, go on without asking.
 
 ## 2. Research the Product
 

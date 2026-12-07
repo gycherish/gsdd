@@ -13,7 +13,7 @@ Think, reply to the user, and write every document, headings included, in Simpli
 
 ## Paths
 
-The gsdd directory is `${CLAUDE_SKILL_DIR}`. Paths of gsdd files, in this file and in every gsdd file, are relative to that directory; paths starting with `docs/` are in the project's `docs/` directory. A subagent does not see this file: when dispatching one, give it the absolute path of the gsdd directory, this rule, and the language to use, and tell it to do its work itself, dispatching no subagents of its own.
+The gsdd directory is `${CLAUDE_SKILL_DIR}`. Paths of gsdd files, in this file and in every gsdd file, are relative to that directory; paths starting with `docs/` are in the project's documents directory: `docs/`, or `.claude/docs/` when the documents are private (`shared/documents.md`). A subagent does not see this file: when dispatching one, give it the absolute paths of the gsdd directory and of the documents directory, this rule, and the language to use, and tell it to do its work itself, dispatching no subagents of its own.
 
 ## Commands
 

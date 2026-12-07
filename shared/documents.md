@@ -1,6 +1,6 @@
 # Documents
 
-gsdd's documents live in the project's `docs/` directory:
+gsdd's documents live in the project's `docs/` directory, or in `.claude/docs/` when they are private (Private Documents, below):
 
 ```
 docs/
@@ -27,6 +27,13 @@ docs/
 - `tech.md`: the technology the user chose and its constraints, the code conventions, and the commands to build, test, and run (`shared/technology.md`).
 - Each `research.md`: the evidence behind the decisions of the documents next to it (`shared/research.md`). It exists once there is something to record.
 - The project's `CLAUDE.md` holds a section that tells the AI working on the code how to use these documents (`shared/instructions.md`).
+
+## Private Documents
+
+A project's documents are in `docs/`, committed with the project, or private: kept to the user, out of the project's repository. The user chooses when the project starts (`req/guide.md`). Private documents are in `.claude/docs/` at the project root, which holds the tree above; that the directory exists tells every later command that the documents are private. Keeping them out of the project's repository is the user's: the project's ignore rules stay as they are.
+
+- `.claude/docs/` is a git repository of its own, made with `git init` when the directory is created. A change of the documents gets its own suggested commit message, for that repository.
+- The section of `shared/instructions.md` goes in `CLAUDE.local.md` at the project root, which Claude Code loads as it loads `CLAUDE.md`.
 
 ## Writing
 
