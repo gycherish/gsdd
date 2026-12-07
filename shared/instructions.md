@@ -1,9 +1,10 @@
 # Project Instructions
 
-The project's `CLAUDE.md`, at the root of the repository, holds a section that tells the AI working on the code how to use the documents. `req` writes it with the first documents, and each command whose changes make it inaccurate updates it. When `CLAUDE.md` does not exist, create it. For private documents, the section is in `CLAUDE.local.md` instead, and `CLAUDE.md` is left as it is (`shared/documents.md`).
+The project's `CLAUDE.md`, at the root of the repository, holds a section that states the project's settings (`SKILL.md`) and tells the AI working on the code how to use the documents. It is written as soon as the settings are settled, before the first document, and each command whose changes make it inaccurate updates it. When `CLAUDE.md` does not exist, create it. For private documents, the section is in `CLAUDE.local.md` instead, and `CLAUDE.md` is left as it is (`shared/documents.md`).
 
 The section has its own heading, and is written in the language of the documents. It speaks of the documents, by their paths in the project, and names no tool, so that it holds however the code is written. It says:
 
+- The settings: where the documents are, and for private documents, that their changes are committed in their own repository; the language of the documents, of the code comments, and of the commit messages.
 - The documents are listed, with what each holds, in `docs/README.md`.
 - Before working on a part of the product, read the documents that cover it: the requirements of its features, the architecture and `docs/architecture/tech.md`, the user interface documents when it has a user interface, and its design when it has one.
 - When the work changes what the documents state, update them in the same change, so that they keep stating the current facts, and give the reason in the commit message.

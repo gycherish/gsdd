@@ -66,7 +66,7 @@ git clone https://github.com/gycherish/gsdd.git ~/.claude/skills/gsdd
 | `design` | Designs how a module or a feature is built, for those that need it |
 | `impl` | Builds the product from its documents |
 
-gsdd starts from an empty project; starting from existing code is not supported. The documents are written in Simplified Chinese, unless you ask for another language.
+gsdd starts from an empty project; starting from existing code is not supported.
 
 ## Documents
 
@@ -92,9 +92,9 @@ docs/
         └── research.md
 ```
 
-gsdd also writes one section of the project's `CLAUDE.md`, which tells the AI working on the code which documents to read, to update them with the code, and to ask you before changing the features, the technology, or the visual style.
+gsdd also writes one section of the project's `CLAUDE.md`, which states the project's settings, and tells the AI working on the code which documents to read, to update them with the code, and to ask you before changing the features, the technology, or the visual style.
 
-When you start a project, gsdd asks whether its documents go in `docs/`, committed with the code, or are kept to yourself, out of the project's repository; say it in your first request, and it does not ask. Documents kept to yourself go in `.claude/docs/`, a git repository of its own, and the section in `CLAUDE.local.md`, which Claude Code loads like `CLAUDE.md`. Keeping both out of the project's repository is up to you: gsdd does not change its ignore rules.
+The settings are settled before any other work on the project: whether the documents go in `docs/`, committed with the code, or are kept to yourself, out of the project's repository; and the languages of the documents, of the code comments, and of the commit messages, Simplified Chinese recommended for each. gsdd takes those your first request states, asks for the others, and writes the section at once. To change a language later, edit its line in the section. Documents kept to yourself go in `.claude/docs/`, a git repository of its own, and the section in `CLAUDE.local.md`, which Claude Code loads like `CLAUDE.md`. Keeping both out of the project's repository is up to you: gsdd does not change its ignore rules.
 
 ## Notes
 
@@ -121,7 +121,7 @@ When you change it:
 
 - **Keep each rule in one place.** `SKILL.md` only routes. A rule for one command goes in its guide; a rule that several commands share goes in `shared/`, and each guide that needs it lists the file in its "Read first" line.
 - **Paths are relative to the gsdd directory**, except those starting with `docs/`, which are in the project's documents directory: `docs/`, or `.claude/docs/` for private documents.
-- **A subagent does not see `SKILL.md`.** Wherever a guide hands work to a subagent, pass the gsdd directory, the documents directory, and the language along with the work, and the rule that a subagent dispatches no subagents of its own.
+- **A subagent does not see `SKILL.md`.** Wherever a guide hands work to a subagent, pass the gsdd directory, the documents directory, and the languages along with the work, and the rule that a subagent dispatches no subagents of its own.
 - **Test every change.** The guides are prompts, and only running them shows what they do. Install your copy at `.claude/skills/gsdd` in an empty project, run a command, for example `claude -p "/gsdd <a product idea>"`, and compare the results before and after the change.
 
 ## License

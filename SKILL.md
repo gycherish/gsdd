@@ -7,13 +7,17 @@ disable-model-invocation: true
 
 # gsdd
 
+## Settings
+
+A project has four settings: where its documents are (`shared/documents.md`), and the language of its documents, of its code comments, and of its commit messages. The section that gsdd writes in the project's `CLAUDE.md`, or `CLAUDE.local.md`, states them (`shared/instructions.md`). Before a command does its work, it settles the settings that the section does not state, and writes them there at once: a setting the user has stated, or the existing documents show, is taken; the others are asked, with Simplified Chinese recommended for each language. In a new project, `req` asks them with its first questions.
+
 ## Language
 
-Think, reply to the user, and write every document, headings included, in Simplified Chinese, unless the user asks for another language, or the project's documents in `docs/` are written in another one; then use that one. This holds for every message to the user, the short notes between tool calls as well as the replies, whatever language the request, the gsdd files, or the tool output are written in. Code identifiers, paths, commands, and quoted text stay as they are.
+Think, reply to the user, and write every document, headings included, in the language of the documents; write the code comments and the commit messages in theirs (Settings). Until the settings are settled, use Simplified Chinese, unless the user asks for another language. This holds for every message to the user, the short notes between tool calls as well as the replies, whatever language the request, the gsdd files, or the tool output are written in. Code identifiers, paths, commands, and quoted text stay as they are.
 
 ## Paths
 
-The gsdd directory is `${CLAUDE_SKILL_DIR}`. Paths of gsdd files, in this file and in every gsdd file, are relative to that directory; paths starting with `docs/` are in the project's documents directory: `docs/`, or `.claude/docs/` when the documents are private (`shared/documents.md`). A subagent does not see this file: when dispatching one, give it the absolute paths of the gsdd directory and of the documents directory, this rule, and the language to use, and tell it to do its work itself, dispatching no subagents of its own.
+The gsdd directory is `${CLAUDE_SKILL_DIR}`. Paths of gsdd files, in this file and in every gsdd file, are relative to that directory; paths starting with `docs/` are in the project's documents directory: `docs/`, or `.claude/docs/` when the documents are private (`shared/documents.md`). A subagent does not see this file: when dispatching one, give it the absolute paths of the gsdd directory and of the documents directory, this rule, and the languages to use, and tell it to do its work itself, dispatching no subagents of its own.
 
 ## Commands
 
