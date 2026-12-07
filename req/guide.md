@@ -4,7 +4,7 @@ Read first: `shared/principles.md`, `shared/documents.md`, `shared/research.md`,
 
 The request is the arguments, or what the user has said in this conversation. With no request, ask what the user wants to build or to change. When the user confirms requirements that are already written, go straight to Confirm.
 
-This command writes documents only.
+This command writes documents only, and the skeleton of a project in C++ (`shared/cpp.md`).
 
 ## 1. Understand the Situation
 
@@ -14,6 +14,7 @@ This command writes documents only.
 - In an existing project, this command handles the requests that add features, change them, or plan a version. A request that keeps the features as they are belongs to the command whose documents it changes, `ui`, `arch`, or `design`, or to `impl`: say so, and follow that command's guide.
 - When the request does not say enough about the product to know what to research, first ask what the product is for and who uses it. Ask at most four questions at a time, the most important first.
 - In a new project, settle the settings (`SKILL.md`) before the research, asking those the request does not state with the questions above: where the documents go, in `docs/`, committed with the project, or private, kept to the user (`shared/documents.md`); and the three languages, as one question.
+- When the request says that the product is written in C++, read `shared/cpp.md`: ask the license with the settings, unless the request states it, and create the skeleton as soon as they are settled.
 
 ## 2. Research the Product
 

@@ -11,6 +11,6 @@ gsdd writes the documents of a new project before its code, and keeps them true 
 ## Working Rules
 
 - Messages to the user are read without the documents: write out each reason and finding in the message itself, and name a section of a document only alongside what it says.
-- Only `impl` changes the product code. gsdd never commits or pushes: the user reviews and commits.
+- Only `impl` changes the product code, the skeleton of a project in C++ aside (`shared/cpp.md`). gsdd never commits or pushes: the user reviews and commits.
 - The subagents that the guides call for are part of what the user asked for by running gsdd: dispatch them.
 - gsdd's rules take precedence over other skills in what they define: the documents, their places, and the decisions that are the user's.

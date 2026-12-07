@@ -26,8 +26,18 @@ C++26.
 
 ## Code Style
 
-- **Formatting**: `.clang-format` based on the LLVM preset, with an indent of 4 spaces, a line width of 120, `*` and `&` next to the type, and opening braces on the same line. A continuation line is indented 4 spaces more than the line it continues, and a trailing comment follows its code after one space. The includes are grouped, and sorted within each group: the file's own header, then the project's headers, the third-party headers, and the standard library headers. Headers use `#pragma once`. `.editorconfig` covers the files that are not C++.
+- **Formatting**: `.clang-format` based on the LLVM preset, with an indent of 4 spaces, a line width of 120, `*` and `&` next to the type, and opening braces on the same line. A continuation line is indented 4 spaces more than the line it continues, and a trailing comment follows its code after one space. The includes are grouped, and sorted within each group: the file's own header, then the project's headers, the third-party headers, and the standard library headers. The project's headers are included with quotes, and all other headers with angle brackets. Headers use `#pragma once`. `.editorconfig` covers the files that are not C++.
 - **Comments**, in the Doxygen style: written with `///`, and with `///<` when they trail code, so that they belong to the code on their line. A comment says what the names and the types do not; a function whose signature explains itself has none.
 - **Naming**, in the style of the standard library: types, functions, variables, and concepts in snake_case. Private and protected member variables take the prefix `m_`; public member variables, the fields of aggregates and plain data structures, take no prefix or suffix. Template parameters are in PascalCase. File names are in snake_case, with the extensions `.cpp` and `.hpp`.
 - **Initialization**: every non-static data member, of any type, has a default member initializer in braces: `{}`, or its initial value inside the braces.
 - **Conditions**: a pointer in a condition is tested by itself: `if (ptr)`, `if (!ptr)`.
+
+## Project Skeleton
+
+A project in C++ starts from the skeleton in `shared/cpp-skeleton/`. Its files go to the project's root as they are, except:
+
+- `PROJECT` is the project's name: the name of the project's directory, unless the user names another. `YEAR` is the current year, and `DESCRIPTION` one sentence on what the product does.
+- `LICENSE` and `NOTICE` are for the license the user chooses, Apache 2.0 with the LLVM exception recommended. For another license, `LICENSE` holds its official text, and `NOTICE` stays only when that license uses one; for none, both are left out.
+- Where the technology the user chooses differs from the skeleton, the skeleton follows the choice.
+
+The skeleton is created as soon as the project is known to be in C++, so that it is the project's first commit: with the settings, when the request says so (`req/guide.md`), otherwise once the user chooses C++ (`arch/guide.md`). The license is asked with the questions of that moment. Once it is created, check that `xmake f -y` configures it, and give at once its own suggested commit message.

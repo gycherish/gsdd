@@ -30,7 +30,7 @@ docs/
 
 ## Private Documents
 
-A project's documents are in `docs/`, committed with the project, or private: kept to the user, out of the project's repository. The project's settings state which (`SKILL.md`). Private documents are in `.claude/docs/` at the project root, which holds the tree above. Keeping them out of the project's repository is the user's: the project's ignore rules stay as they are.
+A project's documents are in `docs/`, committed with the project, or private: kept to the user, out of the project's repository. The project's settings state which (`SKILL.md`). Private documents are in `.claude/docs/` at the project root, which holds the tree above. Keeping them out of the project's repository is the user's: the project's ignore rules are those the user writes, and those of a skeleton (`shared/cpp.md`).
 
 - `.claude/docs/` is a git repository of its own, made with `git init` when the directory is created. A change of the documents gets its own suggested commit message, for that repository.
 - The section of `shared/instructions.md` goes in `CLAUDE.local.md` at the project root, which Claude Code loads as it loads `CLAUDE.md`.

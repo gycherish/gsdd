@@ -26,6 +26,8 @@ req ─(you decide)→ ui ─(you decide)→ arch ─(you decide)→ design ⇄ 
 
 Each step goes on to the next once you confirm it, up to the design of the first piece. `impl` starts only when you run it.
 
+A project in C++ starts from a skeleton, `shared/cpp-skeleton/`: the build files, the format, lint, and editor settings, the ignore rules, and the license, with no code yet. gsdd creates it as soon as it knows the project is in C++, from your first request or once you choose C++ for the architecture, so that it can be the project's first commit. Edit it, with `shared/cpp.md`, to state your own.
+
 A later request that adds or changes features starts again at `req`, and goes on only to the steps whose documents it affects.
 
 ## Install
@@ -114,7 +116,8 @@ arch/architecture.md     the outline of the architecture, and how it is reviewed
 design/principles.md     what a design covers
 design/review.md         how a design is reviewed
 shared/                  rules that several commands share: principles, documents, research, technology, and the CLAUDE.md section
-shared/cpp.md            the technology preferred for a project in C++
+shared/cpp.md            the technology preferred for a project in C++, and its skeleton
+shared/cpp-skeleton/     the files of that skeleton
 ```
 
 When you change it:

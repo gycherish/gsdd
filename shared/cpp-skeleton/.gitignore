@@ -1,0 +1,6 @@
+.claude/
+CLAUDE.local.md
+.xmake/
+build/
+.cache/
+.clice/

@@ -4,7 +4,7 @@ Read first: `shared/principles.md`, `shared/documents.md`, `shared/research.md`,
 
 This command chooses the technology and designs the architecture of the version being built, and changes them when the requirements or the user interface need it. It writes `docs/architecture/`.
 
-This command writes documents only.
+This command writes documents only, and the skeleton of a project in C++ (`shared/cpp.md`).
 
 ## 1. Understand the Situation
 
@@ -29,4 +29,4 @@ Have a subagent with a fresh context review the architecture by the Review secti
 ## 5. Confirm
 
 - **After writing**: present, in the language of `SKILL.md`, a summary: the processes and modules, and where each feature area lands; the main decisions, including those you made; and the risks and unverified assumptions. Then put to the user, as one numbered list, the decisions that are theirs: the technology (`shared/technology.md`), and what users will see that the architecture brings. Ask the user to decide and to confirm.
-- **When the user confirms**, write the technology into `tech.md`, and revise the architecture where a choice differs from your recommendation. Then go on at once (`SKILL.md`) to `design`. After a change, go on to `design` when the designs of the parts it affects need to change, and say why; otherwise, suggest `/gsdd impl`.
+- **When the user confirms**, write the technology into `tech.md`, and revise the architecture where a choice differs from your recommendation. For a project in C++, create the skeleton, or bring it in line with the choices (`shared/cpp.md`). Then go on at once (`SKILL.md`) to `design`. After a change, go on to `design` when the designs of the parts it affects need to change, and say why; otherwise, suggest `/gsdd impl`.
