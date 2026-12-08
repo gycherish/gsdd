@@ -1,6 +1,6 @@
 # gsdd
 
-gsdd writes the design documents of a new project for [Claude Code](https://claude.com/claude-code), packaged as a single skill. Say what you want to build, and it researches the product, then writes its requirements, its user interface, its architecture, and the detailed design of the parts that need one, stopping for your decisions on the way. The code is then built from these documents, and they are kept true as the code changes.
+gsdd writes the design documents of a new project, packaged as a single [Agent Skill](https://agentskills.io) for [Claude Code](https://claude.com/claude-code) and the other agents that support skills. Say what you want to build, and it researches the product, then writes its requirements, its user interface, its architecture, and the detailed design of the parts that need one, stopping for your decisions on the way. The code is then built from these documents, and they are kept true as the code changes.
 
 It rests on these principles:
 
@@ -52,6 +52,8 @@ To use gsdd in all your projects instead, clone it into your personal skills dir
 git clone https://github.com/gycherish/gsdd.git ~/.claude/skills/gsdd
 ```
 
+For an agent other than Claude Code, use `.agents/skills/gsdd` in place of `.claude/skills/gsdd`, and `~/.agents/skills/gsdd` in place of `~/.claude/skills/gsdd`: most other agents read skills from there.
+
 ## Use
 
 ```
@@ -67,6 +69,8 @@ git clone https://github.com/gycherish/gsdd.git ~/.claude/skills/gsdd
 | `arch` | Chooses the technology, and designs the architecture of the version being built |
 | `design` | Designs how a module or a feature is built, for those that need it |
 | `impl` | Builds the product from its documents |
+
+In Codex, type `$gsdd` in place of `/gsdd`; other agents name a skill in their own way.
 
 gsdd starts from an empty project; starting from existing code is not supported.
 
@@ -94,28 +98,29 @@ docs/
         └── research.md
 ```
 
-gsdd also writes one section of the project's `CLAUDE.md`, which states the project's settings, and tells the AI working on the code which documents to read, to update them with the code, and to ask you before changing the features, the technology, or the visual style.
+gsdd also writes one section of the project's instruction file, `CLAUDE.md` under Claude Code and `AGENTS.md` under most other agents, which states the project's settings, and tells the AI working on the code which documents to read, to update them with the code, and to ask you before changing the features, the technology, or the visual style.
 
-The settings are settled before any other work on the project: whether the documents go in `docs/`, committed with the code, or are kept to yourself, out of the project's repository; and the languages of the documents, of the code comments, and of the commit messages, Simplified Chinese recommended for each. gsdd takes those your first request states, asks for the others, and writes the section at once. To change a language later, edit its line in the section. Documents kept to yourself go in `.claude/docs/`, a git repository of its own, and the section in `CLAUDE.local.md`, which Claude Code loads like `CLAUDE.md`. Keeping both out of the project's repository is up to you: gsdd does not change its ignore rules.
+The settings are settled before any other work on the project: whether the documents go in `docs/`, committed with the code, or are kept to yourself, out of the project's repository; and the languages of the documents, of the code comments, and of the commit messages, Simplified Chinese recommended for each. gsdd takes those your first request states, asks for the others, and writes the section at once. To change a language later, edit its line in the section. Documents kept to yourself go in `.claude/docs/`, a git repository of its own, and the section in `CLAUDE.local.md`, which Claude Code loads like `CLAUDE.md`. They need Claude Code: other agents have no such file, and their documents go in `docs/`. Keeping both out of the project's repository is up to you: gsdd does not change its ignore rules.
 
 ## Notes
 
-- **Typed commands only.** gsdd never starts on its own: run it by typing `/gsdd`.
-- **Claude Code only.** Other tools read skills from other directories, with a different header format.
+- **Typed commands only.** gsdd never starts on its own: run it by typing its name, `/gsdd` in Claude Code.
+- **Tested with Claude Code and Codex.** gsdd follows the Agent Skills standard, and other agents that support skills can run it; its rules are tested with Claude Code and Codex only.
 - **No commits, and no pushes.** gsdd lists the files it changed and suggests a commit message; you review and commit.
 - **Research costs tokens.** Broad research runs in parallel subagents, and the architecture and the larger designs are reviewed by subagents with a fresh context.
 
 ## Modifying gsdd
 
 ```
-SKILL.md                 entry point: language, paths, the commands, and their order
+SKILL.md                 entry point: settings, language, paths, the commands, and their order
+agents/openai.yaml       for Codex: gsdd runs only when named
 <command>/guide.md       what the command does, starting with a "Read first" list of the files it needs
 req/srs.md               the outline of the requirements
 ui/guide.md              the user interface documents and the prototype
 arch/architecture.md     the outline of the architecture, and how it is reviewed
 design/principles.md     what a design covers
 design/review.md         how a design is reviewed
-shared/                  rules that several commands share: principles, documents, research, technology, and the CLAUDE.md section
+shared/                  rules that several commands share: principles, documents, research, technology, and the section of the instruction file
 shared/cpp.md            the technology preferred for a project in C++, and its skeleton
 shared/cpp-skeleton/     the files of that skeleton
 ```
@@ -125,7 +130,7 @@ When you change it:
 - **Keep each rule in one place.** `SKILL.md` only routes. A rule for one command goes in its guide; a rule that several commands share goes in `shared/`, and each guide that needs it lists the file in its "Read first" line.
 - **Paths are relative to the gsdd directory**, except those starting with `docs/`, which are in the project's documents directory: `docs/`, or `.claude/docs/` for private documents.
 - **A subagent does not see `SKILL.md`.** Wherever a guide hands work to a subagent, pass the gsdd directory, the documents directory, and the languages along with the work, and the rule that a subagent dispatches no subagents of its own.
-- **Test every change.** The guides are prompts, and only running them shows what they do. Install your copy at `.claude/skills/gsdd` in an empty project, run a command, for example `claude -p "/gsdd <a product idea>"`, and compare the results before and after the change.
+- **Test every change.** The guides are prompts, and only running them shows what they do. Install your copy at `.claude/skills/gsdd` in an empty project, run a command, for example `claude -p "/gsdd <a product idea>"`, or `codex exec '$gsdd <a product idea>'` with the copy at `.agents/skills/gsdd`, and compare the results before and after the change.
 
 ## License
 

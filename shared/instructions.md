@@ -1,6 +1,6 @@
 # Project Instructions
 
-The project's `CLAUDE.md`, at the root of the repository, holds a section that states the project's settings (`SKILL.md`) and tells the AI working on the code how to use the documents. It is written as soon as the settings are settled, before the first document, and each command whose changes make it inaccurate updates it. When `CLAUDE.md` does not exist, create it. For private documents, the section is in `CLAUDE.local.md` instead, and `CLAUDE.md` is left as it is (`shared/documents.md`).
+The project's instruction file is the file at the root of the repository that the agent running gsdd loads on its own: `CLAUDE.md` for Claude Code; `AGENTS.md` for an agent that reads it; otherwise the agent's own file. It holds a section that states the project's settings (`SKILL.md`) and tells the AI working on the code how to use the documents. The section is written as soon as the settings are settled, before the first document, and each command whose changes make it inaccurate updates it. When the file does not exist, create it. For private documents, the section is in `CLAUDE.local.md` instead, and `CLAUDE.md` is left as it is (`shared/documents.md`).
 
 The section has its own heading, and is written in the language of the documents. It speaks of the documents, by their paths in the project, and names no tool, so that it holds however the code is written. It says:
 

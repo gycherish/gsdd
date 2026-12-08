@@ -26,11 +26,11 @@ docs/
 - `requirements.md`: `req/srs.md`. `ux.md`, `style.md`, and the prototype: `ui/guide.md`. `architecture.md`: `arch/architecture.md`. `design.md`: `design/principles.md`.
 - `tech.md`: the technology the user chose and its constraints, the code conventions, and the commands to build, test, and run (`shared/technology.md`).
 - Each `research.md`: the evidence behind the decisions of the documents next to it (`shared/research.md`). It exists once there is something to record.
-- The project's `CLAUDE.md` holds a section that tells the AI working on the code how to use these documents (`shared/instructions.md`).
+- The project's instruction file holds a section that tells the AI working on the code how to use these documents (`shared/instructions.md`).
 
 ## Private Documents
 
-A project's documents are in `docs/`, committed with the project, or private: kept to the user, out of the project's repository. The project's settings state which (`SKILL.md`). Private documents are in `.claude/docs/` at the project root, which holds the tree above. Keeping them out of the project's repository is the user's: the project's ignore rules are those the user writes, and those of a skeleton (`shared/cpp.md`).
+A project's documents are in `docs/`, committed with the project, or private: kept to the user, out of the project's repository. The project's settings state which (`SKILL.md`). Private documents need an instruction file that the agent loads for this project and that is kept to the user: Claude Code's `CLAUDE.local.md`. Under an agent without one, the documents are in `docs/`, without asking. Private documents are in `.claude/docs/` at the project root, which holds the tree above. Keeping them out of the project's repository is the user's: the project's ignore rules are those the user writes, and those of a skeleton (`shared/cpp.md`).
 
 - `.claude/docs/` is a git repository of its own, made with `git init` when the directory is created. A change of the documents gets its own suggested commit message, for that repository.
 - The section of `shared/instructions.md` goes in `CLAUDE.local.md` at the project root, which Claude Code loads as it loads `CLAUDE.md`.
