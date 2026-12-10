@@ -8,6 +8,7 @@ AlignOperands: DontAlign
 AlignTrailingComments:
   Kind: Never
 BreakAfterAttributes: Never
+IndentRequiresClause: false
 IncludeBlocks: Regroup
 IncludeCategories:
   - Regex: '^"'
