@@ -8,6 +8,7 @@ The section has its own heading, and is written in the language of the documents
 - The documents are listed, with what each holds, in `docs/README.md`.
 - Before working on a part of the product, read the documents that cover it: the requirements of its features, the architecture and `docs/architecture/tech.md`, the user interface documents when it has a user interface, and its design when it has one.
 - When the work changes what the documents state, update them in the same change, so that they keep stating the current facts, and give the reason in the commit message.
+- Comment only what the code cannot tell by itself. Do not comment code whose names already make it clear, build scripts included.
 - Commit messages follow Conventional Commits. Commit on the current branch, unless the user asks for another.
 - The features, the technology, and the visual style are the user's decisions: ask before changing them.
 
