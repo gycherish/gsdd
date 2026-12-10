@@ -45,7 +45,7 @@ A project's documents are in `docs/`, committed with the project, or private: ke
 - **Punctuation.** Dashes (`—`, `——`) are not used: a clause is joined by a comma, a colon, a semicolon, or parentheses, or made a sentence of its own.
 - **Diagrams** are plain Mermaid, next to the text they explain: node IDs of letters, digits, and underscores, and labels without parentheses, brackets, quotes, or slashes.
 - **Secrets** (keys, passwords, credentials, and internal addresses) are never written.
-- After changing documents, tell the user which files changed, and give a suggested commit message that states what changed and why.
+- After changing documents, tell the user which files changed, and give a suggested commit message that states what changed and why. Commit messages follow Conventional Commits.
 
 ## Names
 
