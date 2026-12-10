@@ -10,6 +10,7 @@ C++26.
 
 - Build system: xmake.
 - Packages: xrepo, the package manager of xmake. Each third-party package comes from the official xrepo repository; a package it does not have comes from a self-hosted xrepo repository.
+- Language server: `compile_commands.json` in `build/`, generated with `xmake project -k compile_commands build` when it is missing or out of date.
 
 ## Libraries
 
