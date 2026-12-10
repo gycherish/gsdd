@@ -4,7 +4,7 @@ The technology the user prefers for a project in C++. It is the starting point o
 
 ## Language
 
-C++26.
+C++26, its language and standard library used freely. Compilers are the user's: whether the compilers and their standard libraries implement C++26, and whether third-party libraries build with them in C++26, is never researched, checked, or worked around, since the user provides toolchains that do.
 
 ## Build and Packages
 
