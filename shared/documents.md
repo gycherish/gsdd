@@ -56,5 +56,5 @@ A project's documents are in `docs/`, committed with the project, or private: ke
 - A part that no clear action fits holds several parts, and is split by what changes together.
 - A reader who knows the product, but not its documents, can tell from the name which part it is, and tell it apart from the others: a word that could mean several parts is qualified by what it applies to.
 - Names are unique across the project.
-- An English name is two or three lowercase English words joined by hyphens. Every module has one, and its code follows it in the form its language uses. A feature named in another language gets one when it has a directory of its own under `docs/design/`, written next to its name in `requirements.md`. The directory takes the English name.
+- An English name is two or three lowercase English words joined by hyphens. Every module has one; the code is named after what it declares, not after its module. A feature named in another language gets one when it has a directory of its own under `docs/design/`, written next to its name in `requirements.md`. The directory takes the English name.
 - Renaming, splitting, merging, or removing a part updates every reference to it in the documents at once.
