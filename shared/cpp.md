@@ -20,6 +20,11 @@ C++26, its language and standard library used freely. Compilers are the user's: 
 - JSON: nlohmann_json.
 - Command-line arguments: argparse.
 
+## Errors
+
+- An operation that can fail returns `std::expected<T, std::error_code>`. When the error carries more than its code, such as a position or a name, it returns `std::expected` of a struct that holds the `std::error_code` and those details, as `std::filesystem::filesystem_error` holds its paths.
+- The project's error codes are an `enum class`, made `std::error_code` values by the project's own `std::error_category`, as in Boost.
+
 ## Code Quality
 
 - Fuzzing and the sanitizers are a first-class investment, to reduce the bugs and the vulnerabilities of the C++ code.
