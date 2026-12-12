@@ -1,20 +1,20 @@
 # Design Principles
 
-## What design.md Holds
+## What `design.md` Holds
 
-design.md settles, before the code, what in a part is easy to get wrong and costly when wrong, and states the reason for each:
+`design.md` settles, before the code, what in a part is easy to get wrong and costly when wrong, and states the reason for each:
 
-- **What other parts depend on**: the interfaces and contracts of the part, its messages across processes, its persisted formats, the ownership of its data and threads, and how its failures show to others. Once other parts use them, changing them changes those parts too.
+- **What other parts depend on**: the interfaces and contracts of the part, the details of its messages across processes and of its persisted formats that the architecture leaves open, the ownership of its data and threads, and how its failures show to others. Once other parts use them, changing them changes those parts too.
 - **What takes thought to get right**: the key interaction flows of the part, its state machines, its concurrency, its recovery from failures, and its own algorithms. The code shows their steps; the design states why they are right, the cases they cover, and what they guarantee.
 
-The part is built by it, and later work keeps what it states. It describes how the part works, and leaves to the code how the code is shaped, so that it holds through any rewrite of the code that keeps the part working the same way.
+The part is built from it, and later work keeps what it states. It describes how the part works, and leaves to the code how the code is shaped, so that it holds through any rewrite of the code that keeps the part working the same way.
 
-Choose its sections for this part, and order them from the whole part to its pieces. Cover each of these contents when it applies:
+Choose its sections for this part, and order them from the whole part to its components. Cover each of these contents when it applies:
 
 | Content | When |
 |---------|------|
 | Context: what this part builds on, and the responsibilities other parts own | The part depends on other parts |
-| Structure: the pieces of the part, what each owns (data, state, threads, connections), and the allowed dependency direction | The part has two or more pieces |
+| Structure: the components of the part, what each owns (data, state, threads, connections), and the allowed dependency direction | The part has two or more components |
 | Decisions: each choice, why, and the main alternative rejected | There were real alternatives |
 | Interfaces and messages: the interfaces this part provides, their messages, formats, and versioning | Other parts, threads, or processes use it |
 | Data: what the part holds, its invariants, persisted formats, and compatibility with data already stored | The part holds or stores data |
@@ -22,19 +22,19 @@ Choose its sections for this part, and order them from the whole part to its pie
 | Algorithms: the steps of each algorithm of the part's own, the invariants it keeps, the cases it covers, and its cost in time and space | The part has an algorithm of its own |
 | Failures: how each failure that matters is detected, reported, recovered from, and logged | The part does I/O, networking, or anything else that can fail at runtime |
 | User interface: how the part realizes its screens of `ux.md` | The part has a user interface |
-| Where it lands: the directory of the part's code, and the build or configuration changes | The architecture does not place the part |
+| Where it lands: where the part's code goes, and the build or configuration changes | The architecture does not place the part |
 | Risks and unverified assumptions, each with how it will be checked first | Always; write "none" when there are none |
 
 These are contents to cover, not sections. Name the sections after the part's own concepts, and merge or split the contents to fit. Add what else the part has that other parts depend on, or that takes thought to get right.
 
-Name the features each part of the design serves.
+Name, in each section of the design, the features that section serves.
 
 ## Principles
 
-- **Boundary first.** Settle what each piece owns and depends on before the details. Each piece of data and behavior has one owner, and each piece serves its consumers through its interface.
+- **Boundary first.** Settle what each component owns and depends on before the details. Each piece of data and behavior has one owner, and each component serves its consumers through its interface.
 - **Decide rather than defer.** Within what a design holds, make every choice an implementer would otherwise have to guess; the shape of the code is the implementer's. What cannot be decided yet is a risk, with how it will be resolved.
 - **Contracts, not code.** A design holds no code: it states the contracts, the flows, the state machines, and the algorithms in prose, steps, tables, and diagrams.
-- **Smallest sufficient design.** One responsibility per piece, and as few pieces as the requirements allow. Each layer, adapter, and extension point serves a need the requirements have. Generalize an interface when the current requirements are variations of one problem.
+- **Smallest sufficient design.** One responsibility per component, and as few components as the requirements allow. Each layer, adapter, and extension point serves a need the requirements have. Generalize an interface when the current requirements are variations of one problem.
 - **Adopt before building.** Prefer established standards, maintained libraries, and platform features that fit; when building instead, say why.
 - **Say each thing once.** Refer to the document, the section, or the external standard that already says it, with what the part takes from it.
 
@@ -48,7 +48,7 @@ Name the features each part of the design serves.
 
 ## Diagrams
 
-Add a diagram where it explains better than text: structure (three or more pieces), deployment (several processes or machines), sequence (three or more parties), state (lifecycles), and flowcharts (branching). Draw it as `shared/documents.md` says.
+Add a diagram where it explains better than text: structure (three or more components), deployment (several processes or machines), sequence (three or more parties), state (lifecycles), and flowcharts (branching). Draw it as `shared/documents.md` says.
 
 ## Style
 

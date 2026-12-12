@@ -1,6 +1,6 @@
 # C++ Preferences
 
-The technology the user prefers for a project in C++. It is the starting point of the recommendation, weighed with what the research finds (`shared/technology.md`).
+The technology the user prefers for a project in C++: the starting point of the recommendation, weighed with what the research finds (`shared/technology.md`).
 
 ## Language
 
@@ -27,12 +27,22 @@ C++26, its language and standard library used freely. Compilers are the user's: 
 
 ## Code Style
 
-- **Formatting**: `.clang-format` based on the LLVM preset, with an indent of 4 spaces, a line width of 120, `*` and `&` next to the type, opening braces on the same line, access specifiers at the indent of their class, and attributes on the line of what they apply to. A continuation line is indented 4 spaces more than the line it continues, and a trailing comment follows its code after one space. A requires clause takes a line of its own, at the indent of its `template`. The includes are grouped, and sorted within each group: the file's own header, then the project's headers, the third-party headers, and the standard library headers. The project's headers are included with quotes, and all other headers with angle brackets. Headers use `#pragma once`. `.editorconfig` covers the files that are not C++.
-- **Library projects**: a project whose product is a C++ library is preferably header-only, laid out in the Boost style: `include/<name>.hpp` includes the public headers; `include/<name>/` holds them, declaring the interface, along with `impl/` and `detail/`. A public header is named after the main type or function it declares. `impl/` holds the definitions of what the public headers declare, templates and inline functions in `.hpp` files and the others in `.ipp` files, each included at the end of the header of the same name. `detail/` holds what is not part of the interface, with its own `impl/` the same way. A library large enough to split into sub-libraries, as Boost.Beast does with `http` and `websocket`, lays out each the same way within `include/<name>/`: `<sub-library>.hpp` and `<sub-library>/`.
-- **Comments**, in the Doxygen style: written with `///`, and with `///<` when they trail code, so that they belong to the code on their line.
-- **Naming**, in the style of the standard library: types, functions, variables, and concepts in snake_case. Private and protected member variables take the prefix `m_`; public member variables, the fields of aggregates and plain data structures, take no prefix or suffix. Template parameters are in PascalCase. File names are in snake_case, with the extensions `.cpp` and `.hpp`.
-- **Initialization**: every non-static data member, of any type, has a default member initializer in braces: `{}`, or its initial value inside the braces.
+- **Formatting**: `.clang-format`, based on the LLVM preset: an indent of 4 spaces, a line width of 120, `*` and `&` next to the type, opening braces on the same line, access specifiers at the indent of their class, and attributes on the line of what they apply to. A continuation line is indented 4 spaces more than the line it continues, and a trailing comment follows its code after one space. A requires clause takes a line of its own, at the indent of its `template`. `.editorconfig` holds the editor settings of every file, and is the only formatting of the files that are not C++.
+- **Includes**: grouped, and sorted within each group: the file's own header, then the project's headers, the third-party headers, and the standard library headers. The project's headers are included with quotes, and all other headers with angle brackets. Headers use `#pragma once`.
+- **Comments**: in the Doxygen style, written with `///`, and with `///<` when they trail code, so that they belong to the code on their line.
+- **Naming**: in the style of the standard library: types, functions, variables, and concepts in snake_case. Private and protected member variables take the prefix `m_`; public member variables, the fields of aggregates and plain data structures, take no prefix or suffix. Template parameters are in PascalCase. File names are in snake_case, with the extensions `.hpp` and `.cpp`, and `.ipp` in the `impl/` of a library (Library Projects).
+- **Initialization**: every non-static data member, of any type, whose initial value does not depend on the arguments of a constructor has a default member initializer in braces: `{}`, or its initial value inside the braces.
 - **Conditions**: a pointer in a condition is tested by itself: `if (ptr)`, `if (!ptr)`.
+
+## Library Projects
+
+A project whose product is a C++ library is preferably header-only, laid out in the Boost style:
+
+- `include/<name>.hpp` includes the public headers.
+- `include/<name>/` holds the public headers, which declare the interface, and the directories `impl/` and `detail/`. A public header is named after the main type or function it declares.
+- `impl/` holds the definitions of what the public headers declare: templates and inline functions in `.hpp` files, and the other functions, also declared `inline` since the library is header-only, in `.ipp` files; each is included at the end of the header of the same name in the directory above.
+- `detail/` holds what is not part of the interface, with its own `impl/` the same way.
+- A library large enough to split into sub-libraries, as Boost.Beast does with `http` and `websocket`, lays out each the same way within `include/<name>/`: `<sub-library>.hpp` and `<sub-library>/`.
 
 ## Project Skeleton
 

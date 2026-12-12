@@ -4,17 +4,15 @@ Read first: `shared/principles.md`, `shared/documents.md`, `shared/research.md`,
 
 This command designs the user interface of the version being built, every screen of it, and records it in `docs/ui/`: `ux.md`, `style.md`, and the prototype. For a product without a user interface, say so, and go on to `arch`.
 
-This command writes documents only.
-
 ## 1. Understand the Situation
 
 - Read the requirements: the product's users, form, and platforms, and the features of the version being built.
-- Read the documents of `docs/ui/` and `docs/architecture/` that exist. When they exist, change only what the request or the changed requirements affect, and keep the rest.
+- Read the documents of `docs/ui/` and `docs/architecture/` that exist.
 - The design is made in the tool the user names; otherwise, it is the prototype itself: HTML pages in `docs/ui/prototype/`, each holding its own styles and scripts, opening directly in a browser without a network or a build. A design kept in a tool outside the project has its link in `docs/README.md`, and a change is made in that design.
 
 ## 2. Research
 
-When the design needs it, research how products of the same kind present the same features, the conventions users of the domain expect, and the interface guidelines of the target platforms (`shared/research.md`). What it finds about products of the same kind goes into `docs/product/research.md`; the platform guidelines the interface follows are named in `style.md`, with their links.
+When the design needs it, research how products of the same kind present the same features, the conventions users of the domain expect, and the interface guidelines of the target platforms (`shared/research.md`). What it finds about products of the same kind and the conventions of the domain goes into `docs/product/research.md`; the platform guidelines the interface follows are named in `style.md`, with their links.
 
 ## 3. Design Step by Step
 
@@ -22,10 +20,10 @@ The interface is designed in steps, and the user confirms each step before the n
 
 For each step:
 
-- Make it in the design, from the requirements.
-- What it shows a feature needs, and the requirements do not have yet, in its behavior, its states, or its responses to errors, is an addition to the requirements.
-- Present, in the language of `SKILL.md`, where to open the step in the design, and what it shows. Put to the user, as one numbered list, each with your recommendation and its reason: the choices the step leaves open, and its additions to the requirements. Ask the user to confirm.
-- When the user confirms, apply their answers in the design, write the additions they agree to into the requirements, as behavior of the features (`req/srs.md`), record the step in `docs/ui/` (below), and go on at once to the next step.
+- Make it in the design, from the requirements, with the text of the screens in the languages the product supports.
+- Whatever the step shows that a feature needs, in its behavior, its states, or its responses to errors, and that the requirements do not have yet, is an addition to the requirements.
+- Present where to open the step in the design, and what it shows. Then put to the user the choices the step leaves open, and its additions to the requirements, and ask them to confirm.
+- When the user confirms, apply their answers in the design, write the additions they agree to into the requirements, as behavior of the features (`req/srs.md`), record it in `docs/ui/` (Record the Design), and go on at once to the next step.
 
 ### The Layout
 
@@ -55,6 +53,6 @@ Record each step in `docs/ui/` once the user confirms it, so that the project ho
 
 ## 5. Finish
 
-When the user has confirmed every screen of the version, present, in the language of `SKILL.md`, a summary: the screens and the main flows, the style, the path of `docs/ui/prototype/index.html`, and the files that changed. Go on at once (`SKILL.md`) to `arch`.
+A change goes through the steps it affects: the layout or the visual style when it changes them, and then each screen it changes.
 
-A change goes through the steps it affects: the layout or the visual style when it changes them, and then each screen it changes. Then go on to the first of `arch` and `design` whose documents the change affects, and say why; when it affects neither, suggest `/gsdd impl`.
+When the user has confirmed every screen of the version, or every step of a change, present a summary: the screens and the main flows, the style, the path of `docs/ui/prototype/index.html`, and the files that changed. Then go on to the next command (`SKILL.md`).

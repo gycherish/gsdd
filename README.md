@@ -6,7 +6,7 @@ It rests on these principles:
 
 - **The documents are complete, and stand on their own.** The requirements, the user interface documents, the architecture, and the technology state what the interface, the designs, and the code need, so that these are built without guessing. Together they describe the whole product: the requirements say what it does, apart from its interface; the user interface documents, how it is used and how it looks; the architecture and the technology, how it is built. Each states its reasons itself, and refers only to those of them it builds on, so that reading them needs neither the research nor the designs: the requirements stand on their own, and the architecture refers only to the requirements. The requirements follow Karl Wiegers' software requirements specification template, and the architecture follows [arc42](https://arc42.org).
 - **Research before deciding.** The features come from the products of the same kind and from what their users need, not from guesses. The technology and the designs come from current practice and primary sources.
-- **You decide what binds the product**: its form and the features of each version, the features that would change the architecture's shape included, the visual style, and the technology. Everything else is decided for you, and listed for you to check.
+- **You decide what binds the product**: its form and the features of each version, the features that would change the architecture's shape included, the visual style, the technology, and any later change to the requirements, the interface, or the architecture. Everything else is decided for you, and listed for you to check.
 - **Documents state current facts.** They describe the product as it is now, and are edited in place; git keeps the history, and the reasons for a change go in its commit message.
 - **The work itself is free.** How the work is split, implemented, tested, debugged, and reviewed is left to the AI and you.
 
@@ -22,7 +22,7 @@ req ─(you decide)→ ui ─(you decide)→ arch ─(you decide)→ design ⇄ 
 - `ui` designs every screen of the version, step by step, with an HTML prototype you can open in a browser, or in a design tool you name, and records them in `docs/ui/`. It starts with the layout of the main screen, its regions still empty; then the visual style; then what each region of the main screen holds; then each other screen, one at a time. It stops for you to confirm each step. A product without a user interface skips it.
 - `arch` researches the technology, and designs the architecture for the features of the version being built. It stops for you to choose the technology. For a project in C++, its recommendations weigh the research with the technology you prefer, as `shared/cpp.md` states it; edit that file to state your own.
 - `design` writes the detailed design that the next piece to build needs, and skips the simple parts: the product is designed piece by piece, as it is built. It changes the earlier documents only with your agreement, and stops for the choices that are yours.
-- `impl` builds what you name, or the next piece of the version, from the documents, writing first the design it needs when it has none, and updates the documents when the work changes what they state.
+- `impl` builds what you name, or the next piece of the version, from the documents, writing first the design it needs when it has none, and updates the documents when the work changes how the product is built, asking you first when the change touches a decision of yours.
 
 Each step goes on to the next once you confirm it, up to the design of the first piece. `impl` starts only when you run it.
 
@@ -76,7 +76,7 @@ gsdd starts from an empty project; starting from existing code is not supported.
 
 ## Documents
 
-gsdd writes its documents under `docs/` in your project. They belong to the project: commit them with the code. They are plain documents that stand on their own, so the project can go on without gsdd.
+gsdd writes its documents under `docs/` in your project, to be committed with the code, or keeps them to yourself (below). They are plain documents that stand on their own, so the project can go on without gsdd.
 
 ```
 docs/
@@ -98,9 +98,11 @@ docs/
         └── research.md
 ```
 
-gsdd also writes one section of the project's instruction file, `CLAUDE.md` under Claude Code and `AGENTS.md` under most other agents, which states the project's settings, and tells the AI working on the code which documents to read, to update them with the code, and to ask you before changing the features, the technology, or the visual style.
+gsdd also writes one section of the project's instruction file, `CLAUDE.md` under Claude Code and `AGENTS.md` under most other agents, which states the project's settings, and tells the AI working on the code which documents to read, to update them with the code, to keep any mention of them out of the code and its commit messages, and to ask you before changing the features, the technology, or the visual style.
 
-The settings are settled before any other work on the project: whether the documents go in `docs/`, committed with the code, or are kept to yourself, out of the project's repository; and the languages of the documents, of the code comments, and of the commit messages, Simplified Chinese recommended for each. gsdd takes those your first request states, asks for the others, and writes the section at once. To change a language later, edit its line in the section. Documents kept to yourself go in `.claude/docs/`, a git repository of its own, and the section in `CLAUDE.local.md`, which Claude Code loads like `CLAUDE.md`. They need Claude Code: other agents have no such file, and their documents go in `docs/`. Keeping both out of the project's repository is up to you: gsdd does not change its ignore rules.
+The settings are settled before any other work on the project: whether the documents go in `docs/`, committed with the code, or are kept to yourself, out of the project's repository; and the languages of the documents, of the code comments, and of the commit messages, Simplified Chinese recommended for each. gsdd takes those your first request states, asks for the others, and writes the section at once. To change a language later, edit its line in the section.
+
+Documents kept to yourself go in `.claude/docs/`, a git repository of its own, and the section in `CLAUDE.local.md`, which Claude Code loads like `CLAUDE.md`. They need Claude Code: other agents have no such file, and their documents go in `docs/`. Keeping both out of the project's repository is up to you: gsdd writes no ignore rules, apart from those of the C++ skeleton.
 
 ## Notes
 
@@ -112,7 +114,7 @@ The settings are settled before any other work on the project: whether the docum
 ## Modifying gsdd
 
 ```
-SKILL.md                 entry point: settings, language, paths, the commands, and their order
+SKILL.md                 entry point: settings, language, paths, subagents, the commands, and their order
 agents/openai.yaml       for Codex: gsdd runs only when named
 <command>/guide.md       what the command does, starting with a "Read first" list of the files it needs
 req/srs.md               the outline of the requirements
@@ -127,9 +129,9 @@ shared/cpp-skeleton/     the files of that skeleton
 
 When you change it:
 
-- **Keep each rule in one place.** `SKILL.md` only routes. A rule for one command goes in its guide; a rule that several commands share goes in `shared/`, and each guide that needs it lists the file in its "Read first" line.
+- **Keep each rule in one place.** `SKILL.md` holds only what every command needs before its guide, and the routing. A rule for one command goes in its guide; a rule that several commands share goes in `shared/`, and each guide that needs it lists the file in its "Read first" line.
 - **Paths are relative to the gsdd directory**, except those starting with `docs/`, which are in the project's documents directory: `docs/`, or `.claude/docs/` for private documents.
-- **A subagent does not see `SKILL.md`.** Wherever a guide hands work to a subagent, pass the gsdd directory, the documents directory, and the languages along with the work, and the rule that a subagent dispatches no subagents of its own.
+- **A subagent does not see `SKILL.md`.** The Subagents section of `SKILL.md` lists what every subagent is given; a guide that hands work to one adds only what that work needs.
 - **Test every change.** The guides are prompts, and only running them shows what they do. Install your copy at `.claude/skills/gsdd` in an empty project, run a command, for example `claude -p "/gsdd <a product idea>"`, or `codex exec '$gsdd <a product idea>'` with the copy at `.agents/skills/gsdd`, and compare the results before and after the change.
 
 ## License

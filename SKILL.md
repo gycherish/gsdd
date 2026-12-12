@@ -9,15 +9,19 @@ disable-model-invocation: true
 
 ## Settings
 
-A project has four settings: where its documents are (`shared/documents.md`), and the language of its documents, of its code comments, and of its commit messages. The section that gsdd writes in the project's instruction file states them (`shared/instructions.md`). Before a command does its work, it settles the settings that the section does not state, and writes them there at once: a setting the user has stated, or the existing documents show, is taken; the others are asked, with Simplified Chinese recommended for each language. In a new project, `req` asks them with its first questions.
+A project has four settings: where its documents are (`shared/documents.md`), and the languages of its documents, of its code comments, and of its commit messages. The section that gsdd writes in the project's instruction file states them (`shared/instructions.md`). Before a command does its work, it settles the settings that the section does not state, and writes them there at once, by `shared/instructions.md`: a setting that the user has stated, or that the existing documents show, is taken; the others are asked, with Simplified Chinese recommended for each language.
 
 ## Language
 
-Think, reply to the user, and write every document, headings included, in the language of the documents; write the code comments and the commit messages in theirs (Settings). Until the settings are settled, use Simplified Chinese, unless the user asks for another language. This holds for every message to the user, the short notes between tool calls as well as the replies, whatever language the request, the gsdd files, or the tool output are written in. Code identifiers, paths, commands, and quoted text stay as they are.
+Think, reply to the user, and write every document, headings included, in the language of the documents; write the code comments and the commit messages in their own languages (Settings). Until the settings are settled, use Simplified Chinese, unless the user asks for another language. This holds for every message to the user, the short notes between tool calls as well as the replies, whatever language the request, the gsdd files, or the tool output are written in. Code identifiers, paths, commands, and quoted text stay as they are.
 
 ## Paths
 
-The gsdd directory is the directory of this file. Paths of gsdd files, in this file and in every gsdd file, are relative to that directory; paths starting with `docs/` are in the project's documents directory: `docs/`, or `.claude/docs/` when the documents are private (`shared/documents.md`). A subagent does not see this file: when dispatching one, give it the absolute paths of the gsdd directory and of the documents directory, this rule, and the languages to use, and tell it to do its work itself, dispatching no subagents of its own. Under an agent without subagents, their work is done in the main conversation.
+The gsdd directory is the directory of this file. Paths of gsdd files, in this file and in every gsdd file, are relative to that directory. Paths starting with `docs/` are in the project's documents directory: `docs/`, or `.claude/docs/` when the documents are private (`shared/documents.md`).
+
+## Subagents
+
+The subagents that the guides call for are part of what the user asked for by running gsdd: dispatch them. A subagent does not see this file. Give each, with its work: the absolute paths of the gsdd directory and of the documents directory; the rule of Paths; the languages to use; and the instruction to do its work itself, dispatching no subagents of its own. Under an agent without subagents, their work is done in the main conversation.
 
 ## Commands
 
@@ -35,13 +39,17 @@ The arguments are the text the user wrote after the name of this skill.
 | `design` | Designing how a module or a feature is implemented, for those that need it |
 | `impl` | Implementing the product from its documents |
 
-Read `<command>/guide.md` and follow it. Read another command's guide only when a guide asks for it.
-
-This holds for the rest of the conversation: when the user later asks for another command, by name or by describing it, read its guide and follow it. After a context summary, read again the guide of the command in progress and the files it lists.
+Read `<command>/guide.md` and follow it; read another command's guide only when a guide asks for it. For the rest of the conversation, when the user asks for another command, by name or by describing it, read its guide and follow it. After a context summary, read again this file, the guide of the command in progress, and the files it lists.
 
 ## Order
 
-The documents are written in the order `req` → `ui` → `arch`; a product without a user interface has no `ui`. Then the product is built piece by piece: `design` writes the designs the next piece needs, and `impl` builds it. When the user confirms the result of a step, go on at once to the next step the work needs, as the step's guide says. Each command can also be run on its own.
+The documents are first written in the order `req` → `ui` → `arch` → `design`; a product without a user interface has no `ui`. When the user confirms the result of a command, go on at once to the next command:
+
+- In the first pass, the next in this order.
+- After a change, the first later command whose documents the change affects; say why.
+- After `design`, or when a change affects no later command, suggest `/gsdd impl` instead: `impl` starts only when the user asks for it.
+
+The product is then built piece by piece: `design` writes the designs that the next piece needs, and `impl` builds it. Each command can also be run on its own.
 
 ## Where Things Stand
 
