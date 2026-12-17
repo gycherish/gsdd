@@ -16,6 +16,7 @@ C++26, its language and standard library used freely. Compilers are the user's: 
 
 - Concurrency and asynchronous I/O, for a product that needs them: stdexec and Asio as the core libraries underneath, bridged by `exec::asio::use_sender`, which turns an Asio asynchronous operation into a stdexec sender.
 - Unit tests: GoogleTest.
+- Benchmarks: Google Benchmark.
 - Logging: spdlog.
 - JSON: nlohmann_json.
 - Command-line arguments: argparse.
@@ -28,6 +29,7 @@ C++26, its language and standard library used freely. Compilers are the user's: 
 ## Code Quality
 
 - Fuzzing and the sanitizers are a first-class investment, to reduce the bugs and the vulnerabilities of the C++ code.
+- Fuzzing engine: libFuzzer, which comes with Clang and MSVC.
 - Static analysis: clang-tidy.
 
 ## Code Style
@@ -48,6 +50,20 @@ A project whose product is a C++ library is preferably header-only, laid out in 
 - `impl/` holds the definitions of what the public headers declare: templates and inline functions in `.hpp` files, and the other functions, also declared `inline` since the library is header-only, in `.ipp` files; each is included at the end of the header of the same name in the directory above.
 - `detail/` holds what is not part of the interface, with its own `impl/` the same way.
 - A library large enough to split into sub-libraries, as Boost.Beast does with `http` and `websocket`, lays out each the same way within `include/<name>/`: `<sub-library>.hpp` and `<sub-library>/`.
+
+## Tests
+
+`tests/` holds the tests, a directory for each kind:
+
+- `unit/`: the unit tests.
+- `compile/`: the compile-time tests, which `xmake test` runs and a plain build skips. Each source file is one test, which passes when it builds, or, when its name ends in `_fail`, when it does not. What must not compile is checked, where a `requires` expression can tell it, by a `static_assert` in a test that builds: a test that must fail passes on whatever error stops it, a typo included.
+- `fuzz/`: the fuzz targets. Each source file directly in `fuzz/` defines `LLVMFuzzerTestOneInput`, the entry point of libFuzzer, and becomes an executable of its own, `fuzz_<name>`: with libFuzzer, under a compiler that has it, Clang, except that of Xcode, and MSVC; otherwise with `fuzz/replay/main.cpp`, which runs the target on the inputs it is given. `fuzz/corpus/<name>/` holds the seeds of a target and the inputs of its crashes once fixed, and `xmake test` runs the target on each of them. `xmake run fuzz_<name>` fuzzes it from these and from the corpus that fuzzing grows, in `build/fuzz/<name>/corpus/`, out of the repository: it adds to that corpus the inputs it finds, and writes the inputs of its crashes to `build/fuzz/<name>/`.
+- `benchmark/`: the benchmarks, created once the requirements have a performance measure.
+- `integration/`: the tests that run the product's own processes or its command line, created once the product has them.
+
+The skeleton's `tests/compile/xmake.lua` and `tests/fuzz/xmake.lua` build these tests this way. The code that several kinds share is in `tests/` itself, and depends on no test framework; what one kind alone uses stays in its directory.
+
+The sanitizers are turned on for the whole project, so that the code under test is built with them too: `xmake f --policies=build.sanitizer.address,build.sanitizer.undefined`, without `undefined` under MSVC, which lacks it. The unit and integration tests, and fuzzing, run in that build. Code that runs concurrently is also tested in another build with `build.sanitizer.thread` alone, since it cannot be combined with `address`.
 
 ## Project Skeleton
 
