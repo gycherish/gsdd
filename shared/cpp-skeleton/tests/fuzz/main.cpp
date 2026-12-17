@@ -1,3 +1,4 @@
+/// @file
 /// The main function of a fuzz target built without libFuzzer: it runs the target once on each file it is given, and
 /// on each file under each directory it is given. The options of libFuzzer, which start with `-`, are ignored.
 
