@@ -8,7 +8,7 @@ Checks: >
   readability-redundant-inline-specifier,
   -bugprone-easily-swappable-parameters
 FormatStyle: file
-HeaderFilterRegex: '(^|/)(include/PROJECT|src|tests)/'
+HeaderFilterRegex: '(^|[/\\])(include[/\\]PROJECT|src|tests)[/\\]'
 CheckOptions:
   readability-identifier-naming.ClassCase: lower_case
   readability-identifier-naming.StructCase: lower_case
