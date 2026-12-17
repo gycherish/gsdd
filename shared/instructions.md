@@ -8,9 +8,9 @@ The section has its own heading, and is written in the language of the documents
 
 - The settings: where the documents are, and for private documents, that their changes are committed in their own repository; the language of the documents, of the code comments, and of the commit messages.
 - The documents are listed, with what each holds, in `docs/README.md`.
-- Before working on a part of the product, read the documents that cover it: the requirements of its features, the architecture and `docs/architecture/tech.md`, the user interface documents when it has a user interface, and its design when it has one.
+- Before working on a part of the product, read the documents that cover it: the requirements of its features, the architecture and `docs/architecture/tech.md`, and its design and the designs of the parts it uses, when they have one.
 - When the work changes what the documents state, update them in the same change, so that they keep stating the current facts, and give the reason in the commit message.
 - Comment only what the code cannot tell by itself. Do not comment code whose names already make it clear, build scripts included.
 - The code, tests included, and the messages of the commits that change it never mention the documents or quote them: not the requirement or the design the code serves, nor that the documents changed. A comment may still give, in its own words, a reason that a document also gives.
 - Commit messages follow Conventional Commits. When committing, use the current branch, unless the user asks for another.
-- The features, the technology, and the visual style are the user's decisions: ask before changing them.
+- The features, the technology, and the interfaces users use, such as the screens and their visual style, the command lines, and the APIs, are the user's decisions: ask before changing them.

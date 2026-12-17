@@ -1,6 +1,6 @@
 # Research
 
-Every command that researches follows these rules: `req` on the product, `ui` on interfaces, `arch` on the technology and the architecture, and `design` on how a part is implemented.
+Every command that researches follows these rules: `req` on the product, `arch` on the technology and the architecture, and `design` on the interface of a part and how it is implemented.
 
 ## Doing It
 
@@ -14,7 +14,7 @@ Every command that researches follows these rules: `req` on the product, `ui` on
 
 ## Recording It
 
-Research is recorded in the `research.md` next to the documents whose decisions it supports (`shared/documents.md`); `ui` records its findings as `ui/guide.md` says.
+Research is recorded in the `research.md` next to the documents whose decisions it supports (`shared/documents.md`).
 
 - Organize it by question. For each: the question; the evidence, with its sources, or the experiment's environment, method, and result; the conclusion; and the decision it supports.
 - The other documents state their decisions and the reasons themselves; `research.md` holds the evidence and the comparisons behind them.

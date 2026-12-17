@@ -1,7 +1,7 @@
 ---
 name: gsdd
-description: Design documents for a new project. Researches the product, and writes its requirements, user interface, architecture, and detailed design before the code; implements from them, and keeps them true as the code changes.
-argument-hint: "[req | ui | arch | design | impl] [arguments]"
+description: Design documents for a new project. Researches the product, and writes its requirements, its architecture, and the design of its modules, each module's interface first, before the code; implements from them, and keeps them true as the code changes.
+argument-hint: "[req | arch | design | impl] [arguments]"
 disable-model-invocation: true
 ---
 
@@ -34,22 +34,21 @@ The arguments are the text the user wrote after the name of this skill.
 | Command | For |
 |---------|-----|
 | `req` | Researching the product, writing its requirements, and choosing the features of each version; every request that adds or changes features |
-| `ui` | Designing the user interface: the screens, the flows, the visual style, and a prototype |
-| `arch` | Choosing the technology and designing the architecture of the version being built |
-| `design` | Designing how a module or a feature is implemented, for those that need it |
+| `arch` | Dividing the system into modules, choosing the technology, and designing the architecture of the version being built |
+| `design` | Designing, for the modules and features that need it, the interface they provide, then how they are implemented |
 | `impl` | Implementing the product from its documents |
 
 Read `<command>/guide.md` and follow it; read another command's guide only when a guide asks for it. For the rest of the conversation, when the user asks for another command, by name or by describing it, read its guide and follow it. After a context summary, read again this file, the guide of the command in progress, and the files it lists.
 
 ## Order
 
-The documents are first written in the order `req` → `ui` → `arch` → `design`; a product without a user interface has no `ui`. When the user confirms the result of a command, go on at once to the next command:
+The documents are first written in the order `req` → `arch` → `design`. When the user confirms the result of a command, go on at once to the next command:
 
 - In the first pass, the next in this order.
 - After a change, the first later command whose documents the change affects; say why.
 - After `design`, or when a change affects no later command, suggest `/gsdd impl` instead: `impl` starts only when the user asks for it.
 
-The product is then built piece by piece: `design` writes the designs that the next piece needs, and `impl` builds it. Each command can also be run on its own.
+The product is then built piece by piece, each piece a path that runs end to end (`impl/guide.md`): `design` writes the designs that the next piece needs, and `impl` builds it. Each command can also be run on its own.
 
 ## Where Things Stand
 

@@ -9,7 +9,7 @@ The request is the arguments, or what the user has said in this conversation. Wi
 - Read `docs/README.md` and the documents it lists. A project without `docs/product/requirements.md` is new.
 - gsdd starts from an empty project: when a new project already holds product code, more than a skeleton gsdd created (`shared/cpp.md`), say that gsdd works only on new projects, and stop.
 - Read the material the user points to.
-- In an existing project, this command handles the requests that add features, change them, or plan a version. A request that keeps the features as they are belongs to the command whose documents it changes, `ui`, `arch`, or `design`, or to `impl`: say so, and follow that command's guide.
+- In an existing project, this command handles the requests that add features, change them, or plan a version. A request that keeps the features as they are belongs to the command whose documents it changes, `arch` or `design`, or to `impl`: say so, and follow that command's guide.
 - When the request does not say enough about the product to know what to research, first ask what the product is for and who uses it. Ask at most four questions about the product at a time, the most important first; the settings and the license are asked along with them, outside that count.
 - In a new project, settle the settings (`SKILL.md`) before the research, and ask those the request does not state along with the questions above: where the documents go (in `docs/`, committed with the project, or, when the agent allows it, private, kept to the user: `shared/documents.md`), and the three languages together, as one question.
 - When the request says that the product is written in C++, read `shared/cpp.md`: ask the license with the settings, unless the request states it, and create the skeleton as soon as they are settled.
@@ -20,7 +20,7 @@ Research the product for a new project, and for each feature that `docs/product/
 
 - Find the products of the same kind, commercial and open-source: start from those their users choose most, and add more while they bring features or product forms not found yet. Read what each does in its official documentation, feature lists, and release notes, and what its users value, miss, and complain about in reviews, forums, and issue trackers.
 - When there are no products of the same kind, research instead the products that serve neighboring needs, how people do the task today, the standards and regulations that apply, and published studies and community discussions of the problem.
-- Compare the features, and the forms the products take: their platforms, whether they work alone or connected, who uses them, and how they are deployed.
+- Compare the features, and the forms the products take: their platforms; how users use them, through screens, a command line, or an API they call from their own code; whether they work alone or connected; who uses them; and how they are deployed.
 - Record the research in `docs/product/research.md`.
 
 ## 3. Plan the Features

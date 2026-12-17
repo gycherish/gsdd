@@ -1,12 +1,12 @@
 # gsdd
 
-gsdd writes the design documents of a new project, packaged as a single [Agent Skill](https://agentskills.io) for [Claude Code](https://claude.com/claude-code) and the other agents that support skills. Say what you want to build, and it researches the product, then writes its requirements, its user interface, its architecture, and the detailed design of the parts that need one, stopping for your decisions on the way. The code is then built from these documents, and they are kept true as the code changes.
+gsdd writes the design documents of a new project, packaged as a single [Agent Skill](https://agentskills.io) for [Claude Code](https://claude.com/claude-code) and the other agents that support skills. Say what you want to build, and it researches the product, then writes its requirements, its architecture, and the design of the modules that need one, each module's interface first, its screens, command line, or API, stopping for your decisions on the way. The code is then built from these documents, and they are kept true as the code changes.
 
 It rests on these principles:
 
-- **The documents are complete, and stand on their own.** The requirements, the user interface documents, the architecture, and the technology state what the interface, the designs, and the code need, so that these are built without guessing. Together they describe the whole product: the requirements say what it does, apart from its interface; the user interface documents, how it is used and how it looks; the architecture and the technology, how it is built. Each states its reasons itself, and refers only to those of them it builds on, so that reading them needs neither the research nor the designs: the requirements stand on their own, and the architecture refers only to the requirements. The requirements follow Karl Wiegers' software requirements specification template, and the architecture follows [arc42](https://arc42.org).
+- **The documents are complete, and stand on their own.** The requirements, the architecture, and the technology state what the designs and the code need, so that these are built without guessing. Together they describe the whole product: the requirements say what it does, apart from its interface; the architecture and the technology, how it is built. Each states its reasons itself, and refers only to those of them it builds on, so that reading them needs neither the research nor the designs: the requirements stand on their own, and the architecture refers only to the requirements. The requirements follow Karl Wiegers' software requirements specification template, and the architecture follows [arc42](https://arc42.org).
 - **Research before deciding.** The features come from the products of the same kind and from what their users need, not from guesses. The technology and the designs come from current practice and primary sources.
-- **You decide what binds the product**: its form and the features of each version, the features that would change the architecture's shape included, the visual style, the technology, and any later change to the requirements, the interface, or the architecture. Everything else is decided for you, and listed for you to check.
+- **You decide what binds the product**: its form and the features of each version, the features that would change the architecture's shape included, the technology, the interfaces users use, screens and their visual style, command lines, and APIs, with the conventions they share, and any later change to the requirements, the architecture, or those interfaces. Everything else is decided for you, and listed for you to check.
 - **Documents state current facts.** They describe the product as it is now, and are edited in place; git keeps the history, and the reasons for a change go in its commit message.
 - **The work itself is free.** How the work is split, implemented, tested, debugged, and reviewed is left to the AI and you.
 
@@ -15,14 +15,13 @@ gsdd started from [cc-sdd](https://github.com/gotalab/cc-sdd) 3.1.0.
 ## How It Works
 
 ```
-req ─(you decide)→ ui ─(you decide)→ arch ─(you decide)→ design ⇄ impl, piece by piece
+req ─(you decide)→ arch ─(you decide)→ design ⇄ impl, piece by piece
 ```
 
 - `req` researches the products of the same kind and what their users need, telling you the findings of each question as it is answered. It then shows you the whole feature set, merged from the products and the research, and stops for you to decide the product's form and the features of the first version (the MVP), along with the features left out of it that would change the architecture's shape if added later. Once you decide, it writes the requirements, with the features of the MVP specified in full, and stops again for you to confirm them.
-- `ui` designs every screen of the version, step by step, with an HTML prototype you can open in a browser, or in a design tool you name, and records them in `docs/ui/`. It starts with the layout of the main screen, its regions still empty; then the visual style; then what each region of the main screen holds; then each other screen, one at a time. It stops for you to confirm each step. A product without a user interface skips it.
-- `arch` researches the technology, and designs the architecture for the features of the version being built. It stops for you to choose the technology. For a project in C++, its recommendations weigh the research with the technology you prefer, as `shared/cpp.md` states it; edit that file to state your own.
-- `design` writes the detailed design that the next piece to build needs, and skips the simple parts: the product is designed piece by piece, as it is built. It changes the earlier documents only with your agreement, and stops for the choices that are yours.
-- `impl` builds what you name, or the next piece of the version, from the documents, writing first the design it needs when it has none, and updates the documents when the work changes how the product is built, asking you first when the change touches a decision of yours.
+- `arch` first divides the system into processes and modules, each with why it stands on its own, and stops for you to confirm the division. It then researches the technology, and designs the rest of the architecture for the features of the version being built, reaching each quality goal with established patterns. It stops for you to choose the technology, and the conventions that the interfaces users use share. For a project in C++, its recommendations weigh the research with the technology you prefer, as `shared/cpp.md` states it; edit that file to state your own.
+- `design` designs the parts that the next piece to build needs, one at a time, in the order you choose from its recommendation, and skips the simple parts: the product is designed piece by piece, as it is built. For each module, it designs the interface first. A module with screens goes from the layout of the main screen, its regions still empty, through the visual style and what the main screen holds, to each other screen, with an HTML prototype you can open in a browser, or in a design tool you name. A command line or an API goes from an overview of its groups to each group in turn, shown as declarations and as the commands or the code its users would write. It stops for you to confirm each step, then designs how the part works inside when that takes thought, and stops for you once more. It changes the earlier documents only with your agreement.
+- `impl` builds what you name, or the next piece of the version, a path that runs end to end with no stubs, from the documents, designing first the parts it needs that have no design, and updates the documents when the work changes how the product is built, asking you first when the change touches a decision of yours.
 
 Each step goes on to the next once you confirm it, up to the design of the first piece. `impl` starts only when you run it.
 
@@ -65,9 +64,8 @@ For an agent other than Claude Code, use `.agents/skills/gsdd` in place of `.cla
 | Command | What it does |
 |---|---|
 | `req` | Researches the product, writes the requirements, and plans the features of each version; `/gsdd <what you want>` runs it |
-| `ui` | Designs the screens, the flows, and the visual style, with an HTML prototype |
-| `arch` | Chooses the technology, and designs the architecture of the version being built |
-| `design` | Designs how a module or a feature is built, for those that need it |
+| `arch` | Divides the system into modules, chooses the technology, and designs the architecture of the version being built |
+| `design` | Designs, for the modules and features that need it, the interface they provide, then how they are built |
 | `impl` | Builds the product from its documents |
 
 In Codex, type `$gsdd` in place of `/gsdd`; other agents name a skill in their own way.
@@ -84,10 +82,6 @@ docs/
 ├── product/
 │   ├── requirements.md      the software requirements specification
 │   └── research.md          research on comparable products and the domain
-├── ui/                      for a product with a user interface
-│   ├── ux.md                the layout, the screens, the flows, and the states of each screen
-│   ├── style.md             the visual style and the common interactions
-│   └── prototype/           HTML pages that show the screens
 ├── architecture/
 │   ├── architecture.md      the architecture, in the arc42 structure
 │   ├── tech.md              the technology, the code conventions, and the commands
@@ -95,10 +89,11 @@ docs/
 └── design/
     └── <part>/              one directory per module or feature that has a design
         ├── design.md
-        └── research.md
+        ├── research.md
+        └── prototype/       HTML pages that show the screens, for a module that provides them
 ```
 
-gsdd also writes one section of the project's instruction file, `CLAUDE.md` under Claude Code and `AGENTS.md` under most other agents, which states the project's settings, and tells the AI working on the code which documents to read, to update them with the code, to keep any mention of them out of the code and its commit messages, and to ask you before changing the features, the technology, or the visual style.
+gsdd also writes one section of the project's instruction file, `CLAUDE.md` under Claude Code and `AGENTS.md` under most other agents, which states the project's settings, and tells the AI working on the code which documents to read, to update them with the code, to keep any mention of them out of the code and its commit messages, and to ask you before changing the features, the technology, or the interfaces users use.
 
 The settings are settled before any other work on the project: whether the documents go in `docs/`, committed with the code, or are kept to yourself, out of the project's repository; and the languages of the documents, of the code comments, and of the commit messages, Simplified Chinese recommended for each. gsdd takes those your first request states, asks for the others, and writes the section at once. To change a language later, edit its line in the section.
 
@@ -118,7 +113,6 @@ SKILL.md                 entry point: settings, language, paths, subagents, the 
 agents/openai.yaml       for Codex: gsdd runs only when named
 <command>/guide.md       what the command does, starting with a "Read first" list of the files it needs
 req/srs.md               the outline of the requirements
-ui/guide.md              the user interface documents and the prototype
 arch/architecture.md     the outline of the architecture, and how it is reviewed
 design/principles.md     what a design covers
 design/review.md         how a design is reviewed
