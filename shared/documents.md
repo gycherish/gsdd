@@ -29,7 +29,7 @@ docs/
 
 A project's documents are in `docs/`, committed with the project, or private: kept to the user, out of the project's repository. The project's settings state which (`SKILL.md`). Private documents need an instruction file that the agent loads for this project and that is kept to the user: Claude Code's `CLAUDE.local.md`. Under an agent without one, the documents are in `docs/`, without asking.
 
-- Private documents are in `.claude/docs/` at the project root, which holds the tree above. It is a git repository of its own, made with `git init` when the directory is created, and a change of the documents gets its own suggested commit message, for that repository.
+- Private documents are in `.claude/docs/` at the project root, which holds the tree above. It is a git repository of its own, made with `git init` when the directory is created. Changes of the documents that the user has confirmed are committed there freely, without asking.
 - The section of the instruction file goes in `CLAUDE.local.md` (`shared/instructions.md`).
 - Keeping them out of the project's repository is up to the user: gsdd writes no ignore rules, except those of a skeleton (`shared/cpp.md`).
 
