@@ -20,7 +20,7 @@ The version is built in pieces that each run end to end: from the interface user
 - The code follows the architecture, `tech.md`, and the designs. An item of technology the piece needs that `tech.md` does not name is put to the user first (`shared/technology.md`).
 - What the piece's path uses is built for real, its errors included; what it does not use is not written yet, and no stub pretends to work.
 - The piece is done when its path runs end to end, and tests check it.
-- When the product ships examples, the use that a design shows for an interface users call becomes an example with the piece that completes what it uses, and tests run it.
+- Examples are written as you judge the product needs them.
 - The user documentation that the requirements plan grows with the pieces: each piece adds what users need to use what it built.
 
 ## 4. Keep the Documents True
