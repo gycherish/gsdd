@@ -1,6 +1,7 @@
 -- Each `<name>_compile_pass.cpp` here, or in a subdirectory, is a compile-time test that passes when it builds, and
 -- each `<name>_compile_fail.cpp` one that passes when it does not. `xmake test` runs them; a plain build skips them.
--- A test is named after the path of its file, with `.` for `/`: uri/parse_compile_pass.cpp is uri.parse_compile_pass.
+-- A test is named after the path of its file, with `.` for `/`: `<dir>/<name>_compile_pass.cpp` is
+-- `<dir>.<name>_compile_pass`.
 local function test_name(file)
     return (path.unix(path.relative(file, os.scriptdir())):gsub("%.cpp$", ""):gsub("/", "."))
 end

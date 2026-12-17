@@ -61,7 +61,7 @@ A project whose product is a C++ library is preferably header-only, laid out in 
 - `benchmark/`: the benchmarks, created once the requirements have a performance measure.
 - `integration/`: the tests that run the product's own processes or its command line, created once the product has them.
 
-The fuzz targets and the compile-time tests may also be split into subdirectories. Each is then named after the path of its file, with `.` for `/`, and the seeds and the output of a fuzz target follow that path: `fuzz/uri/parse_fuzz.cpp` is the target `uri.parse_fuzz`, with its seeds in `fuzz/corpus/uri/parse/` and its output in `build/fuzz/uri/parse/`.
+The fuzz targets and the compile-time tests may also be split into subdirectories. Each is then named after the path of its file, with `.` for `/`, and the seeds and the output of a fuzz target follow that path: `fuzz/<dir>/<name>_fuzz.cpp` is the target `<dir>.<name>_fuzz`, with its seeds in `fuzz/corpus/<dir>/<name>/` and its output in `build/fuzz/<dir>/<name>/`.
 
 The files of the tests end in these suffixes whatever the naming style of the project: the build files find the fuzz targets and the compile-time tests by them, and the suffix of the unit tests tells them from the code they use. The skeleton's `xmake.lua` in `unit/`, `fuzz/`, and `compile/` build these tests this way, and `tests/xmake.lua` includes that of each kind the project has. The code that several kinds share is in `tests/` itself, and depends on no test framework; what one kind alone uses stays in its directory, and in a subdirectory of it when the tests of that subdirectory alone use it.
 

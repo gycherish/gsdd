@@ -17,10 +17,10 @@ rule("fuzz_target")
     end)
 rule_end()
 
--- A target is named after the path of its file, with `.` for `/`: uri/parse_fuzz.cpp is uri.parse_fuzz. `xmake test`
--- runs it on its seeds, in corpus/uri/parse/. `xmake run uri.parse_fuzz` fuzzes it from its seeds and from the corpus
--- that fuzzing grows, in build/fuzz/uri/parse/corpus/, where it adds the inputs it finds; it writes the inputs of its
--- crashes to build/fuzz/uri/parse/.
+-- A target is named after the path of its file, with `.` for `/`: `<dir>/<name>_fuzz.cpp` is `<dir>.<name>_fuzz`.
+-- `xmake test` runs it on its seeds, in corpus/<dir>/<name>/. `xmake run <dir>.<name>_fuzz` fuzzes it from its seeds
+-- and from the corpus that fuzzing grows, in build/fuzz/<dir>/<name>/corpus/, where it adds the inputs it finds; it
+-- writes the inputs of its crashes to build/fuzz/<dir>/<name>/.
 for _, file in ipairs(os.files("**_fuzz.cpp")) do
     local subject = path.unix(path.relative(file, os.scriptdir())):match("^(.*)_fuzz%.cpp$")
     local seeds = path.join(os.scriptdir(), "corpus", subject)
