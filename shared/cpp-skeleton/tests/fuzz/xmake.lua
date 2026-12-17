@@ -1,5 +1,6 @@
--- Each source file here is a fuzz target. libFuzzer comes with Clang and MSVC, but not with GCC or the Clang of
--- Xcode: with those, the target is linked with replay/main.cpp instead, which runs it on the inputs it is given.
+-- Each `<name>_fuzz.cpp` here, or in a subdirectory, is a fuzz target. libFuzzer comes with Clang and MSVC, but not
+-- with GCC or the Clang of Xcode: with those, the target is linked with main.cpp instead, which runs it on the inputs
+-- it is given.
 rule("fuzz_target")
     on_config(function (target)
         if target:has_tool("cxx", "clang", "clangxx", "clang_cl", "cl") and not target:toolchain("xcode") then
@@ -11,20 +12,21 @@ rule("fuzz_target")
                 target:add("ldflags", "/INCREMENTAL:NO")
             end
         else
-            target:add("files", path.join(os.scriptdir(), "replay", "main.cpp"))
+            target:add("files", path.join(os.scriptdir(), "main.cpp"))
         end
     end)
 rule_end()
 
--- `xmake test` runs each target on its seeds, in corpus/<name>/. `xmake run fuzz_<name>` fuzzes it from its seeds
--- and from the corpus that fuzzing grows, in build/fuzz/<name>/corpus/, where it adds the inputs it finds; it writes
--- the inputs of its crashes to build/fuzz/<name>/.
-for _, file in ipairs(os.files("*.cpp")) do
-    local name = path.basename(file)
-    local seeds = path.join(os.scriptdir(), "corpus", name)
-    local outdir = path.join("build", "fuzz", name)
+-- A target is named after the path of its file, with `.` for `/`: uri/parse_fuzz.cpp is uri.parse_fuzz. `xmake test`
+-- runs it on its seeds, in corpus/uri/parse/. `xmake run uri.parse_fuzz` fuzzes it from its seeds and from the corpus
+-- that fuzzing grows, in build/fuzz/uri/parse/corpus/, where it adds the inputs it finds; it writes the inputs of its
+-- crashes to build/fuzz/uri/parse/.
+for _, file in ipairs(os.files("**_fuzz.cpp")) do
+    local subject = path.unix(path.relative(file, os.scriptdir())):match("^(.*)_fuzz%.cpp$")
+    local seeds = path.join(os.scriptdir(), "corpus", subject)
+    local outdir = path.join("build", "fuzz", subject)
     local runargs = {path.join(outdir, "corpus"), "-artifact_prefix=" .. outdir .. "/"}
-    target("fuzz_" .. name)
+    target(subject:gsub("/", ".") .. "_fuzz")
         set_kind("binary")
         add_files(file)
         add_rules("fuzz_target")

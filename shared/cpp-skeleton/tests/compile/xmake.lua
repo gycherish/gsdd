@@ -1,12 +1,18 @@
--- Each source file here is a compile-time test, run by `xmake test`: it passes when it builds,
--- or, when its name ends in `_fail`, when it does not.
+-- Each `<name>_compile_pass.cpp` here, or in a subdirectory, is a compile-time test that passes when it builds, and
+-- each `<name>_compile_fail.cpp` one that passes when it does not. `xmake test` runs them; a plain build skips them.
+-- A test is named after the path of its file, with `.` for `/`: uri/parse_compile_pass.cpp is uri.parse_compile_pass.
+local function test_name(file)
+    return (path.unix(path.relative(file, os.scriptdir())):gsub("%.cpp$", ""):gsub("/", "."))
+end
+
 target("compile_tests")
     set_kind("object")
     set_default(false)
     -- The tests are never run: AddressSanitizer would only make MSVC warn that they lack debug information.
     set_policy("build.sanitizer.address", false)
-    for _, file in ipairs(os.files("*.cpp")) do
-        local name = path.basename(file)
-        local should_fail = name:endswith("_fail")
-        add_tests(name, {files = file, build_should_fail = should_fail, build_should_pass = not should_fail})
+    for _, file in ipairs(os.files("**_compile_pass.cpp")) do
+        add_tests(test_name(file), {files = file, build_should_pass = true})
+    end
+    for _, file in ipairs(os.files("**_compile_fail.cpp")) do
+        add_tests(test_name(file), {files = file, build_should_fail = true})
     end
