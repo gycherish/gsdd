@@ -1,6 +1,6 @@
 # arch
 
-Read first: `shared/principles.md`, `shared/documents.md`, `shared/research.md`, `shared/technology.md`, `arch/architecture.md`, `req/srs.md`.
+Read first: `shared/principles.md`, `shared/documents.md`, `shared/research.md`, `shared/technology.md`, `arch/architecture.md`, `arch/modules.md`, `req/srs.md`.
 
 This command divides the system into its processes and modules, chooses the technology, and designs the architecture of the version being built; and changes them when the requirements need it. It writes `docs/architecture/`.
 
@@ -11,8 +11,8 @@ This command divides the system into its processes and modules, chooses the tech
 
 ## 2. Divide the System
 
-- Divide the system into its processes and modules by `arch/architecture.md`, for the features of the version being built.
-- Present the division before the rest of the architecture: each process and module with what it is responsible for, the modules that depend on it, why it stands on its own, and the interface it provides, with whether users use it; and the modules each feature area lands in. For a change, present only what it changes in the division. Ask the user to confirm, and go on once they do.
+- Divide the system into its processes and modules as `arch/modules.md` describes, for the features of the version being built.
+- Present the division before the rest of the architecture: each process and module with what it is responsible for, the modules that depend on it, why it is a module, and the interface it provides, with whether users use it; the modules each feature area lands in; and the components that several modules share. For a change, present only what it changes in the division. Ask the user to confirm, and go on once they do.
 
 ## 3. Choose the Technology
 
@@ -27,7 +27,7 @@ This command divides the system into its processes and modules, chooses the tech
 
 ## 5. Review
 
-Have a subagent with a fresh context review the architecture by the Review section of `arch/architecture.md`. Give it, besides what `SKILL.md` lists, the path of that file, the paths of the documents and the code, and, while `tech.md` does not exist yet, the technology you recommend, but not your conclusions. Fix what it finds that holds, and tell the user what you did not fix and why.
+Have a subagent with a fresh context review the architecture by the Review section of `arch/architecture.md`. Give it, besides what `SKILL.md` lists, the paths of that file and of `arch/modules.md`, the paths of the documents and the code, and, while `tech.md` does not exist yet, the technology you recommend, but not your conclusions. Fix what it finds that holds, and tell the user what you did not fix and why.
 
 ## 6. Confirm
 

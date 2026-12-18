@@ -52,7 +52,7 @@ A project's documents are in `docs/`, committed with the project, or private: ke
 
 - The name says what the part acts on, then what it does, the action written as a noun: its lasting behavior or responsibility, without versions or dates. A feature that the product itself names, and its users know by that name, keeps that name when it stands for one behavior.
 - Each word has a clear meaning, in whichever language the name is written. `management`, in any language, says nothing of what a part does, and is never used.
-- A feature that no clear action fits holds several features, and is split by what changes together. A module whose actions are many is named instead after what it owns or hides, and the kind of thing that is, such as `order-records` or `storage-engine`; it is split only by the rules of Modules (`arch/architecture.md`).
+- A feature that no clear action fits holds several features, and is split by what changes together. A module whose actions are many is named instead after what it owns or hides, and the kind of thing that is, such as `compression-library` or `sync-service`; whether to split it is weighed as `arch/modules.md` describes.
 - A reader who knows the product, but not its documents, can tell from the name which part it is, and tell it apart from the others: a word that could mean several parts is qualified by what it applies to.
 - Names are unique across the project.
 - An English name is two or three lowercase English words joined by hyphens. Every module has one. A feature named in another language gets one when it has a directory of its own under `docs/design/`, written next to its name in `requirements.md`. The directory takes the English name.

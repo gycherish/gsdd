@@ -7,7 +7,7 @@ This command designs the parts of the product that need it, each in `docs/design
 ## 1. Choose the Parts
 
 - The parts are those named in the arguments. With none, they are those that the next piece of the version being built needs (`impl/guide.md`), and that have no design yet: choose the piece from the documents and the code.
-- A part is a module of the architecture, or a feature whose implementation spans modules, called by the name the architecture or the requirements give it. Its directory under `docs/design/` takes its English name (`shared/documents.md`).
+- A part is a module of the architecture, a component that several modules share, or a feature whose implementation spans modules, called by the name the architecture or the requirements give it. Its directory under `docs/design/` takes its English name (`shared/documents.md`).
 - A module that users or other modules use needs its interface designed. A part also needs its inside designed when it holds what takes thought to get right (`design/principles.md`). A part with neither, such as the entry point of a program, or code that only connects other modules, is built straight from the requirements and the architecture, and needs no design.
 - A design covers what the version being built needs of its part.
 - The parts are designed one at a time: the user confirms each before the next begins. A module whose interface shows the types or behavior of another module, such as a data model it hands on to its users, is designed after that module; whether its inside uses another module does not matter.
