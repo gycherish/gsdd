@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 ## Settings
 
-A project has four settings: where its documents are (`shared/documents.md`), and the languages of its documents, of its code comments, and of its commit messages. The section that gsdd writes in the project's instruction file states them (`shared/instructions.md`). Before a command does its work, it settles the settings that the section does not state, and writes them there at once, by `shared/instructions.md`: a setting that the user has stated, or that the existing documents show, is taken; the others are asked, with Simplified Chinese recommended for each language.
+A project has four settings: where its documents are (`shared/documents.md`), and the languages of its documents, of its code comments, and of its commit messages. The section that gsdd writes in the project's instruction file states them (`shared/instructions.md`). Before a command does its work, it makes the project a git repository with `git init` when it is not one yet; then it settles the settings that the section does not state, and writes them there at once, by `shared/instructions.md`: a setting that the user has stated, or that the existing documents show, is taken; the others are asked, with Simplified Chinese recommended for each language.
 
 ## Language
 
@@ -17,7 +17,7 @@ Think, reply to the user, and write every document, headings included, in the la
 
 ## Paths
 
-The gsdd directory is the directory of this file. Paths of gsdd files, in this file and in every gsdd file, are relative to that directory. Paths starting with `docs/` are in the project's documents directory: `docs/`, or `.claude/docs/` when the documents are private (`shared/documents.md`).
+The gsdd directory is the directory of this file. Paths of gsdd files, in this file and in every gsdd file, are relative to that directory. Paths starting with `docs/` are in the project's documents directory: `docs/`, or `.agents/docs/` when the documents are private (`shared/documents.md`).
 
 ## Subagents
 

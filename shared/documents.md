@@ -1,6 +1,6 @@
 # Documents
 
-gsdd's documents live in the project's `docs/` directory, or in `.claude/docs/` when they are private (Private Documents, below):
+gsdd's documents live in the project's `docs/` directory, or in `.agents/docs/` when they are private (Private Documents, below):
 
 ```
 docs/
@@ -27,11 +27,10 @@ docs/
 
 ## Private Documents
 
-A project's documents are in `docs/`, committed with the project, or private: kept to the user, out of the project's repository. The project's settings state which (`SKILL.md`). Private documents need an instruction file that the agent loads for this project and that is kept to the user: Claude Code's `CLAUDE.local.md`. Under an agent without one, the documents are in `docs/`, without asking.
+A project's documents are in `docs/`, committed with the project, or private: kept to the user, out of the project's repository. The project's settings state which (`SKILL.md`). Private documents need `AGENTS.md`, the project's instruction file (`shared/instructions.md`), to be kept to the user as well, so the project's repository must not track it (`git ls-files` does not list it). When it does, the documents are in `docs/`, without asking; say why when the user asked for private documents.
 
-- Private documents are in `.claude/docs/` at the project root, which holds the tree above. It is a git repository of its own, made with `git init` when the directory is created. Changes of the documents that the user has confirmed are committed there freely, without asking.
-- The section of the instruction file goes in `CLAUDE.local.md` (`shared/instructions.md`).
-- Keeping them out of the project's repository is up to the user: gsdd writes no ignore rules, except those of a skeleton (`shared/cpp.md`).
+- Private documents are in `.agents/docs/` at the project root, which holds the tree above. It is a git repository of its own, made with `git init` when the directory is created. Changes of the documents that the user has confirmed are committed there freely, without asking.
+- The documents directory and `AGENTS.md` are kept out of the project's repository by the project's local exclude file, the file that `git rev-parse --git-path info/exclude` names (`.git/info/exclude` in most clones), with the lines `/.agents/docs/` and `/AGENTS.md`. These lines hold only in the user's clone, and are never committed. Before its work, each command adds those that are missing. gsdd writes no other ignore rules, except those of a skeleton (`shared/cpp.md`).
 
 ## Writing
 

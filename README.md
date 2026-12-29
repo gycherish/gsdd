@@ -93,17 +93,17 @@ docs/
         └── prototype/       HTML pages that show the screens, for a module that provides them
 ```
 
-gsdd also writes one section of the project's instruction file, `CLAUDE.md` under Claude Code and `AGENTS.md` under most other agents, which states the project's settings, and tells the AI working on the code which documents to read, to update them with the code, to keep any mention of them out of the code and its commit messages, and to ask you before changing the features, the technology, or the interfaces users use.
+gsdd also writes one section of the project's instruction file, `AGENTS.md`, which states the project's settings, and tells the AI working on the code which documents to read, to update them with the code, to keep any mention of them out of the code and its commit messages, and to ask you before changing the features, the technology, or the interfaces users use.
 
 The settings are settled before any other work on the project: whether the documents go in `docs/`, committed with the code, or are kept to yourself, out of the project's repository; and the languages of the documents, of the code comments, and of the commit messages, Simplified Chinese recommended for each. gsdd takes those your first request states, asks for the others, and writes the section at once. To change a language later, edit its line in the section.
 
-Documents kept to yourself go in `.claude/docs/`, a git repository of its own, and the section in `CLAUDE.local.md`, which Claude Code loads like `CLAUDE.md`. They need Claude Code: other agents have no such file, and their documents go in `docs/`. Keeping both out of the project's repository is up to you: gsdd writes no ignore rules, apart from those of the C++ skeleton.
+Documents kept to yourself go in `.agents/docs/`, a git repository of its own, and `AGENTS.md` is kept to yourself with them: gsdd keeps both out of the project's repository with lines in `.git/info/exclude`, which hold in your clone only and are never committed. In a project that commits its `AGENTS.md`, the documents cannot be kept to yourself, and go in `docs/`. gsdd writes no other ignore rules, apart from those of the C++ skeleton.
 
 ## Notes
 
 - **Typed commands only.** gsdd never starts on its own: run it by typing its name, `/gsdd` in Claude Code.
 - **Tested with Claude Code and Codex.** gsdd follows the Agent Skills standard, and other agents that support skills can run it; its rules are tested with Claude Code and Codex only.
-- **No commits, and no pushes.** gsdd lists the files it changed and suggests a commit message; you review and commit.
+- **No commits, and no pushes.** gsdd runs `git init` in a project that is not a git repository yet, but does not commit to it: it lists the files it changed and suggests a commit message; you review and commit.
 - **Research costs tokens.** Broad research runs in parallel subagents, and the architecture and the larger designs are reviewed by subagents with a fresh context.
 
 ## Modifying gsdd
@@ -125,7 +125,7 @@ shared/cpp-skeleton/     the files of that skeleton
 When you change it:
 
 - **Keep each rule in one place.** `SKILL.md` holds only what every command needs before its guide, and the routing. A rule for one command goes in its guide; a rule that several commands share goes in `shared/`, and each guide that needs it lists the file in its "Read first" line.
-- **Paths are relative to the gsdd directory**, except those starting with `docs/`, which are in the project's documents directory: `docs/`, or `.claude/docs/` for private documents.
+- **Paths are relative to the gsdd directory**, except those starting with `docs/`, which are in the project's documents directory: `docs/`, or `.agents/docs/` for private documents.
 - **A subagent does not see `SKILL.md`.** The Subagents section of `SKILL.md` lists what every subagent is given; a guide that hands work to one adds only what that work needs.
 - **Test every change.** The guides are prompts, and only running them shows what they do. Install your copy at `.claude/skills/gsdd` in an empty project, run a command, for example `claude -p "/gsdd <a product idea>"`, or `codex exec '$gsdd <a product idea>'` with the copy at `.agents/skills/gsdd`, and compare the results before and after the change.
 

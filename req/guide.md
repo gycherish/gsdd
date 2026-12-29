@@ -11,7 +11,7 @@ The request is the arguments, or what the user has said in this conversation. Wi
 - Read the material the user points to.
 - In an existing project, this command handles the requests that add features, change them, or plan a version. A request that keeps the features as they are belongs to the command whose documents it changes, `arch` or `design`, or to `impl`: say so, and follow that command's guide.
 - When the request does not say enough about the product to know what to research, first ask what the product is for and who uses it. Ask at most four questions about the product at a time, the most important first; the settings and the license are asked along with them, outside that count.
-- In a new project, settle the settings (`SKILL.md`) before the research, and ask those the request does not state along with the questions above: where the documents go (in `docs/`, committed with the project, or, when the agent allows it, private, kept to the user: `shared/documents.md`), and the three languages together, as one question.
+- In a new project, settle the settings (`SKILL.md`) before the research, and ask those the request does not state along with the questions above: where the documents go (in `docs/`, committed with the project, or, unless the project's repository tracks `AGENTS.md`, private, kept to the user: `shared/documents.md`), and the three languages together, as one question.
 - When the request says that the product is written in C++, read `shared/cpp.md`: ask the license with the settings, unless the request states it, and create the skeleton as soon as they are settled.
 
 ## 2. Research the Product
